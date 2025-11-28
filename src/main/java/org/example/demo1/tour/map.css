@@ -1,0 +1,404 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #e6f7ff 0%, #f0f8f0 100%);
+    color: #2c3e50;
+    min-height: 100vh;
+    overflow-x: hidden; /* 防止横向滚动 */
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* 头部样式 */
+.header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header h1 {
+    color: #2e7d32;
+    font-size: clamp(20px, 4vw, 28px); /* 响应式字体 */
+    font-weight: 600;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    white-space: nowrap; /* 防止按钮文字换行 */
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #43a047, #2e7d32);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, #2e7d32, #1b5e20);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* 主要内容区 */
+.main-content {
+    display: flex;
+    gap: 25px;
+    min-height: 0; /* 防止flex溢出 */
+}
+
+/* 地图容器 */
+.map-container {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#mapCanvas {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.7);
+    display: block; /* 移除canvas间隙 */
+}
+
+/* 加载指示器 */
+.loading-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.loading-indicator.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(200, 200, 200, 0.3);
+    border-top: 4px solid #43a047;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 图例 */
+.map-legend {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    padding: 12px 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    z-index: 5;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.legend-item:last-child {
+    margin-bottom: 0;
+}
+
+.legend-icon {
+    width: 20px;
+    height: 4px;
+    margin-right: 10px;
+    border-radius: 2px;
+}
+
+.legend-icon.start {
+    background: #4CAF50;
+}
+
+.legend-icon.end {
+    background: #f44336;
+}
+
+.legend-icon.path {
+    background: #2196F3;
+}
+
+/* 信息面板 */
+.info-panel {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    flex-shrink: 0; /* 防止被压缩 */
+}
+
+.panel-section {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.panel-section h3 {
+    color: #2e7d32;
+    margin-bottom: 15px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+/* 景点列表 */
+.spot-list {
+    max-height: 200px;
+    overflow-y: auto;
+    scrollbar-width: thin; /* Firefox */
+}
+
+.spot-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.spot-list::-webkit-scrollbar-thumb {
+    background: #c8e6c9;
+    border-radius: 3px;
+}
+
+.spot-item {
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.spot-item:hover {
+    background: rgba(232, 245, 233, 0.8);
+    transform: translateX(5px);
+    border-color: rgba(46, 125, 50, 0.2);
+}
+
+.spot-item.active {
+    background: rgba(232, 245, 233, 0.9);
+    border-left: 4px solid #2e7d32;
+    font-weight: 500;
+}
+
+/* 路径控制 */
+.path-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.select {
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+/* 路径信息 */
+.path-info {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(227, 242, 253, 0.7);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.path-info.hidden {
+    display: none;
+}
+
+.path-steps {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.distance {
+    font-weight: bold;
+    color: #2e7d32;
+    font-size: 16px;
+}
+
+/* 景点详情 */
+.spot-details {
+    min-height: 150px;
+}
+
+.spot-details img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.spot-details h4 {
+    color: #2e7d32;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.spot-details p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.placeholder {
+    color: #999;
+    font-style: italic;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* 错误提示 */
+.error-toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e53935;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    animation: slideDown 0.3s ease-out;
+}
+
+.error-toast.hidden {
+    display: none;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateX(-50%) translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .info-panel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 15px 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .map-container {
+        padding: 15px;
+        min-height: 300px;
+    }
+
+    #mapCanvas {
+        min-height: 400px;
+    }
+
+    .map-legend {
+        bottom: 10px;
+        right: 10px;
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+}

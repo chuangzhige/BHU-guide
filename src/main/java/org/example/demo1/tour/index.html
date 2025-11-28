@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- 支持emoji显示 -->
+    <meta charset="utf-8">
+    <title>北华大学北校区导览系统</title>
+    <link rel="stylesheet" href="map.css">
+</head>
+<body>
+<div class="container">
+    <!-- 头部 -->
+    <header class="header">
+        <h1>️ 北华大学北校区导览系统</h1>
+        <div class="controls">
+            <button id="resetBtn" class="btn" title="重置选择 (R)">重置地图</button>
+            <button id="pathBtn" class="btn btn-primary" title="规划路径 (P)">规划路径</button>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="main-content">
+        <!-- 地图画布 -->
+        <div class="map-container">
+            <canvas id="mapCanvas"></canvas>
+            <div class="map-legend">
+                <div class="legend-item">
+                    <span class="legend-icon start"></span>
+                    <span>起点</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon end"></span>
+                    <span>终点</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon path"></span>
+                    <span>推荐路径</span>
+                </div>
+            </div>
+            <!-- 加载指示器 -->
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>正在加载地图...</p>
+            </div>
+        </div>
+
+        <!-- 信息面板 -->
+        <aside class="info-panel">
+<!--            <div class="panel-section">-->
+<!--                <h3> 景点列表</h3>-->
+<!--                <div id="spotList" class="spot-list"></div>-->
+<!--            </div>-->
+
+            <div class="panel-section">
+                <h3> 路径规划</h3>
+                <div class="path-controls">
+                    <select id="startSelect" class="select">
+                        <option value="">选择起点</option>
+                    </select>
+                    <select id="endSelect" class="select">
+                        <option value="">选择终点</option>
+                    </select>
+                </div>
+                <div id="pathInfo" class="path-info hidden">
+                    <h4>推荐路线</h4>
+                    <div id="pathSteps" class="path-steps"></div>
+                    <p id="totalDistance" class="distance"></p>
+                </div>
+            </div>
+
+<!--            <div class="panel-section">-->
+<!--                <h3> 景点详情</h3>-->
+<!--                <div id="spotDetails" class="spot-details">-->
+<!--                    <p class="placeholder">点击地图上的景点查看详情</p>-->
+<!--                </div>-->
+<!--            </div>-->
+        </aside>
+    </main>
+</div>
+
+<!-- 错误提示 -->
+<div id="errorToast" class="error-toast hidden"></div>
+
+<script src="js/data.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
